@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="650.0" prefWidth="950.0" styleClass="root-pane" stylesheets="@../../styles/styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.hotel.gestion.controller.VerClientesController">
+    <children>
+        <VBox spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+                <TableView fx:id="tablaClientes" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colDni" prefWidth="100.0" text="DNI" />
+                        <TableColumn fx:id="colNombre" prefWidth="180.0" text="NOMBRE" />
+                        <TableColumn fx:id="colTelefono" prefWidth="110.0" text="TLF." />
+                        <TableColumn fx:id="colEmail" prefWidth="200.0" text="EMAIL" />
+                        <TableColumn fx:id="colDireccion" prefWidth="150.0" text="DIRECCION" />
+                        <TableColumn fx:id="colEdad" prefWidth="60.0" text="EDAD" />
+                        <TableColumn fx:id="colPaisOrigen" prefWidth="120.0" text="P. ORIGEN" />
+                        <TableColumn fx:id="colSexo" prefWidth="60.0" text="SEXO" />
+                    </columns>
+                </TableView>
+
+                <VBox prefHeight="167.0" prefWidth="910.0" spacing="10.0">
+                    <children>
+                        <Label styleClass="form-label" text="FILTROS:" />
+
+                        <HBox alignment="CENTER_LEFT" prefHeight="141.0" prefWidth="910.0" spacing="20.0">
+                            <children>
+
+                                      <HBox alignment="CENTER_LEFT" prefHeight="135.0" prefWidth="292.0" spacing="5.0">
+                                    <children>
+                                        <Label styleClass="form-label" text="SEXO" />
+                                        <ComboBox fx:id="cbFilterSexo" prefHeight="36.0" prefWidth="167.0" styleClass="combo-box" />
+                                    </children>
+                                </HBox>
+
+                                <HBox alignment="CENTER_LEFT" prefHeight="75.0" prefWidth="205.0" spacing="5.0">
+                                    <children>
+                                        <Label styleClass="form-label" text="EDAD" />
+                                        <TextField fx:id="txtFilterEdadMin" prefWidth="50.0" styleClass="form-input" />
+                                        <Label styleClass="form-label" text="-" />
+                                        <TextField fx:id="txtFilterEdadMax" prefWidth="50.0" styleClass="form-input" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </HBox>
+                  <HBox prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                                <HBox alignment="CENTER_LEFT" prefHeight="50.0" prefWidth="306.0" spacing="5.0">
+                                    <children>
+                                        <Label styleClass="form-label" text="NOMBRE" />
+                                        <TextField fx:id="txtFilterNombre" prefWidth="133.0" styleClass="form-input" />
+                                    </children>
+                                </HBox>
+
+                                <HBox alignment="CENTER_LEFT" prefHeight="50.0" prefWidth="270.0" spacing="5.0">
+                                    <children>
+                                        <Label styleClass="form-label" text="PAIS" />
+                                        <ComboBox fx:id="cbFilterPais" prefHeight="26.0" prefWidth="134.0" styleClass="combo-box" />
+                                    </children>
+                                </HBox>
+                  
+                                      <HBox alignment="CENTER_RIGHT" prefHeight="50.0" prefWidth="328.0">
+                                    <children>
+                                        <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#handleEliminarCliente" prefHeight="50.0" prefWidth="148.0" styleClass="action-button, delete-button" text="ELIMINAR" />
+                                        <Button fx:id="btnVolver" minHeight="35.0" minWidth="158.0" mnemonicParsing="false" onAction="#handleVolver" prefHeight="50.0" prefWidth="158.0" styleClass="volver-button" text="VOLVER" />
+                                    </children>
+                                </HBox>
+                     </children>
+                  </HBox>
+                    </children>
+                </VBox>
+            </children>
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+        </VBox>
+    </children>
+</AnchorPane>

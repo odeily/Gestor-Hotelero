@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="350.0" prefWidth="500.0" styleClass="root-pane" stylesheets="@../../styles/styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.hotel.gestion.controller.CambiarContrasenaController">
+    <children>
+        <VBox spacing="18.0" AnchorPane.bottomAnchor="16.0" AnchorPane.leftAnchor="16.0" AnchorPane.rightAnchor="16.0" AnchorPane.topAnchor="16.0">
+            <children>
+                <Label maxWidth="Infinity" styleClass="window-title" text="CAMBIAR CONTRASEÑA" />
+
+                <GridPane hgap="12.0" vgap="14.0" VBox.vgrow="ALWAYS">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="180.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                    </rowConstraints>
+                    <children>
+                        <Label styleClass="form-label" text="CONTRASEÑA ACTUAL:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <PasswordField fx:id="txtClaveActual" promptText="Introduce tu contraseña actual" styleClass="form-input" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label styleClass="form-label" text="NUEVA CONTRASEÑA:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <PasswordField fx:id="txtClaveNueva" promptText="Introduce la nueva contraseña" styleClass="form-input" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label styleClass="form-label" text="CONFIRMAR CONTRASEÑA:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <PasswordField fx:id="txtClaveConfirmar" promptText="Repite la nueva contraseña" styleClass="form-input" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                    </children>
+                </GridPane>
+
+                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                    <children>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnAtras" mnemonicParsing="false" onAction="#handleAtras" styleClass="back-button" text="ATRÁS" />
+                        <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#handleGuardar" styleClass="send-button" text="GUARDAR" />
+                    </children>
+                    <padding>
+                        <Insets right="4.0" />
+                    </padding>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

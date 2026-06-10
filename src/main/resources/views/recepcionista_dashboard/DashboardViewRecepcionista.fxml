@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="600.0" prefWidth="900.0" stylesheets="@../../styles/styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.hotel.gestion.controller.RecepcionistaDashboardController">
+
+    <center>
+        <HBox spacing="20.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+
+            <VBox styleClass="panel-seccion" HBox.hgrow="ALWAYS">
+                <children>
+                    <Label alignment="CENTER" maxWidth="Infinity" styleClass="titulo-seccion" text="ACCIONES" />
+
+                    <GridPane hgap="15.0" vgap="15.0" VBox.vgrow="ALWAYS">
+                        <columnConstraints>
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        </columnConstraints>
+                        <rowConstraints>
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        </rowConstraints>
+                        <children>
+                            <Button maxWidth="Infinity" styleClass="boton-accion" text="REGISTRAR INCIDENCIA" onAction="#handleRegistrarIncidencia" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <Button maxWidth="Infinity" styleClass="boton-accion" text="REGISTRAR CLIENTE" onAction="#handleRegistrarCliente" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                            <Button maxWidth="Infinity" styleClass="boton-accion" text="LANZAR OFERTA" onAction="#handleLanzarOferta" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <Button maxWidth="Infinity" styleClass="boton-accion" text="TRAMITAR CHECKOUT" onAction="#handleTramitarCheckout" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                            <Button maxWidth="Infinity" styleClass="boton-accion" text="NUEVA RESERVA" onAction="#handleNuevaReserva" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                            <Button maxWidth="Infinity" styleClass="boton-accion" text="HISTORIAL DE OFERTAS" onAction="#handleHistorialOfertas" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                            <Button maxWidth="Infinity" styleClass="boton-accion" text="VER INSTALACIONES" onAction="#handleVerInstalaciones" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                            <Button maxWidth="Infinity" styleClass="boton-accion" text="VER HABITACIONES" onAction="#handleVerHabitaciones" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                            <Button maxWidth="Infinity" styleClass="boton-accion" text="VER SERVICIOS" onAction="#handleVerServicios" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                            <Button maxWidth="Infinity" styleClass="boton-accion" text="VER CLIENTES" onAction="#handleVerClientes" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                            <Button maxWidth="Infinity" styleClass="boton-accion" text="APLICAR CARGO EXTRA" onAction="#handleAplicarCargoExtra" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                            <Button maxWidth="Infinity" styleClass="boton-accion" text="CONSULTA DE ACTIVIDADES" onAction="#handleConsultaActividades" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                            <Button maxWidth="Infinity" styleClass="boton-accion" text="REUBICACION POR INCIDENCIA" onAction="#handleReubicacion" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                        </children>
+                        <VBox.margin>
+                            <Insets top="20.0" />
+                        </VBox.margin>
+                    </GridPane>
+                </children>
+            </VBox>
+
+            <VBox fx:id="panelJefe" prefWidth="300.0" styleClass="panel-seccion">
+                <children>
+                    <Label alignment="CENTER" maxWidth="Infinity" styleClass="titulo-seccion" text="ACCIONES JEFE" />
+                    <VBox alignment="TOP_CENTER" spacing="15.0" VBox.vgrow="ALWAYS">
+                        <children>
+                            <Button maxWidth="Infinity" styleClass="boton-accion, boton-jefe" text="GESTIONAR EMPLEADOS" onAction="#handleGestionarEmpleados" />
+                            <Button maxWidth="Infinity" styleClass="boton-accion, boton-jefe" text="REGISTRAR EMPLEADOS" onAction="#handleRegistrarEmpleados" />
+                        </children>
+                        <VBox.margin>
+                            <Insets top="20.0" />
+                        </VBox.margin>
+                    </VBox>
+                </children>
+            </VBox>
+
+        </HBox>
+    </center>
+
+    <top>
+        <HBox alignment="CENTER" styleClass="header-bar" BorderPane.alignment="CENTER">
+            <children>
+                <Label styleClass="header-title" text="VENTANA RECEPCIONISTA" />
+            </children>
+            <padding>
+                <Insets bottom="10.0" top="10.0" />
+            </padding>
+        </HBox>
+    </top>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="10.0" BorderPane.alignment="CENTER">
+            <children>
+                <Button minWidth="200.0" prefHeight="38.0" styleClass="boton-accion" text="CAMBIAR CONTRASEÑA" onAction="#handleCambiarContrasena" />
+                <Button minWidth="170.0" prefHeight="38.0" styleClass="boton-accion, boton-fichar-salida" text="FICHAR SALIDA" onAction="#handleFicharSalida" />
+            </children>
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" />
+            </padding>
+        </HBox>
+    </bottom>
+</BorderPane>

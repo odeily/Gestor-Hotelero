@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<AnchorPane prefHeight="650.0" prefWidth="1050.0" styleClass="root-pane" stylesheets="@../../styles/styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.hotel.gestion.controller.CargaTrabajoLimpiadoresController">
+    <children>
+        <VBox spacing="15.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+                <Label styleClass="window-title" text="LIMPIADORES" />
+                
+                <HBox alignment="CENTER_LEFT" spacing="20.0">
+                    <children>
+                        <Label styleClass="form-label" text="INSTALACIONES:" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label styleClass="form-label" text="INTERVALO" />
+                        <ComboBox fx:id="cmbIntervalo" prefWidth="150.0" styleClass="form-input">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="DÍA" />
+                                    <String fx:value="SEMANA" />
+                                    <String fx:value="MES" />
+                                    <String fx:value="AÑO" />
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+                    </children>
+                </HBox>
+
+                <TableView fx:id="tablaCargas" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colDni" prefWidth="150.0" text="DNI" />
+                        <TableColumn fx:id="colNombre" prefWidth="300.0" text="NOMBRE" />
+                        <TableColumn fx:id="colDisponibilidad" prefWidth="200.0" text="DISPONIBILIDAD" />
+                        <TableColumn fx:id="colLimpiezas" prefWidth="200.0" text="LIMPIEZAS RECIENTES" />
+                    </columns>
+                </TableView>
+
+                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                    <children>
+                        <Button fx:id="btnVolver" mnemonicParsing="false" onAction="#handleVolver" prefHeight="50.0" prefWidth="140.0" styleClass="volver-button" text="VOLVER" />
+                    </children>
+                </HBox>
+            </children>
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+        </VBox>
+    </children>
+</AnchorPane>

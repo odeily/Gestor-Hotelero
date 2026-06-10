@@ -1,0 +1,177 @@
+CREATE TABLE IF NOT EXISTS CLIENTE (
+    dni VARCHAR(20) PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    apellido1 VARCHAR(100) NOT NULL,
+    apellido2 VARCHAR(100),
+    telefono VARCHAR(20),
+    direccion TEXT,
+    correo_electronico VARCHAR(150) UNIQUE,
+    fecha_nacimiento DATE,
+    pais_origen VARCHAR(50),
+    sexo CHAR(1)
+);
+
+CREATE TABLE IF NOT EXISTS ANIMADOR (
+    dni VARCHAR(20) PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    apellido1 VARCHAR(100) NOT NULL,
+    apellido2 VARCHAR(100),
+    telefono VARCHAR(20),
+    direccion TEXT,
+    correo_electronico VARCHAR(150) UNIQUE,
+    fecha_nacimiento DATE,
+    permisosBD VARCHAR(50) DEFAULT 'USUARIO',
+    fecha_contratacion DATE DEFAULT CURRENT_DATE,
+    sueldo_anual DECIMAL(12, 2) DEFAULT 0.0,
+    clave VARCHAR(255),
+    funcion VARCHAR(100)
+);
+
+CREATE TABLE IF NOT EXISTS LIMPIADOR (
+     dni VARCHAR(20) PRIMARY KEY,
+     nombre VARCHAR(100) NOT NULL,
+     apellido1 VARCHAR(100) NOT NULL,
+     apellido2 VARCHAR(100),
+     telefono VARCHAR(20),
+     direccion TEXT,
+     correo_electronico VARCHAR(150) UNIQUE,
+     fecha_nacimiento DATE,
+     permisosBD VARCHAR(50) DEFAULT 'USUARIO',
+     fecha_contratacion DATE DEFAULT CURRENT_DATE,
+     sueldo_anual DECIMAL(12, 2) DEFAULT 0.0,
+     clave VARCHAR(255)
+);
+
+CREATE TABLE IF NOT EXISTS RECEPCIONISTA (
+     dni VARCHAR(20) PRIMARY KEY,
+     nombre VARCHAR(100) NOT NULL,
+     apellido1 VARCHAR(100) NOT NULL,
+     apellido2 VARCHAR(100),
+     telefono VARCHAR(20),
+     direccion TEXT,
+     correo_electronico VARCHAR(150) UNIQUE,
+     fecha_nacimiento DATE,
+     permisosBD VARCHAR(50) DEFAULT 'USUARIO',
+     fecha_contratacion DATE DEFAULT CURRENT_DATE,
+     sueldo_anual DECIMAL(12, 2) DEFAULT 0.0,
+     clave VARCHAR(255),
+     edificio VARCHAR(100),
+     mesa VARCHAR(50)
+);
+
+CREATE TABLE IF NOT EXISTS INSTALACION (
+    id_instalacion SERIAL PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL UNIQUE,
+    aforo_max INTEGER DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS HABITACION (
+    num_puerta INTEGER PRIMARY KEY,
+    capacidad INTEGER DEFAULT 1,
+    gama VARCHAR(50),
+    precio DECIMAL(10, 2) DEFAULT 0.0,
+    metros_cuadrados INTEGER,
+    balcon BOOLEAN DEFAULT FALSE
+);
+
+CREATE TABLE IF NOT EXISTS SERVICIOS_HOTEL (
+    id_servicio SERIAL PRIMARY KEY,
+    nombre_servicio VARCHAR(100) NOT NULL UNIQUE,
+    descripcion TEXT,
+    precio DECIMAL(10, 2) DEFAULT 0.0,
+    categoria VARCHAR(50),
+    disponibilidad BOOLEAN DEFAULT TRUE
+);
+
+CREATE TABLE IF NOT EXISTS OFERTA (
+    idOferta SERIAL PRIMARY KEY,
+    importe_comision DECIMAL(10, 2),
+    precio_total DECIMAL(10, 2),
+    gama_habitacion VARCHAR(50),
+    descripcion TEXT
+);
+
+CREATE TABLE IF NOT EXISTS ACCESO_ANIMADOR (
+    animador VARCHAR(20) REFERENCES ANIMADOR(dni) ON DELETE CASCADE ON UPDATE CASCADE,
+    fecha_hora_entrada TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    fecha_hora_salida TIMESTAMP,
+    PRIMARY KEY (animador, fecha_hora_entrada)
+);
+
+CREATE TABLE IF NOT EXISTS ACCESO_LIMPIADOR (
+    limpiador VARCHAR(20) REFERENCES LIMPIADOR(dni) ON DELETE CASCADE ON UPDATE CASCADE,
+    fecha_hora_entrada TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    fecha_hora_salida TIMESTAMP,
+    PRIMARY KEY (limpiador, fecha_hora_entrada)
+);
+
+CREATE TABLE IF NOT EXISTS ACCESO_RECEPCIONISTA (
+    recepcionista VARCHAR(20) REFERENCES RECEPCIONISTA(dni) ON DELETE CASCADE ON UPDATE CASCADE,
+    fecha_hora_entrada TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    fecha_hora_salida TIMESTAMP,
+    PRIMARY KEY (recepcionista, fecha_hora_entrada)
+);
+
+CREATE TABLE IF NOT EXISTS RESERVA (
+    id_reserva SERIAL PRIMARY KEY,
+    cliente VARCHAR(20) REFERENCES CLIENTE(dni) ON DELETE CASCADE ON UPDATE CASCADE,
+    habitacion INTEGER REFERENCES HABITACION(num_puerta) ON DELETE RESTRICT ON UPDATE CASCADE,
+    fecha_inicio DATE DEFAULT CURRENT_DATE,
+    fecha_fin DATE,
+    metodo_pago VARCHAR(50)
+);
+
+CREATE TABLE IF NOT EXISTS INCIDENCIA (
+    numero INTEGER,
+    cliente VARCHAR(20) REFERENCES CLIENTE(dni) ON DELETE CASCADE ON UPDATE CASCADE,
+    fecha DATE DEFAULT CURRENT_DATE,
+    descripcion TEXT,
+    PRIMARY KEY (numero, cliente)
+);
+
+CREATE TABLE IF NOT EXISTS CARGOS_EXTRA (
+    id_cargo SERIAL,
+    fecha_hora TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    reserva INTEGER REFERENCES RESERVA(id_reserva) ON DELETE CASCADE ON UPDATE CASCADE,
+    servicioHotel INTEGER REFERENCES SERVICIOS_HOTEL(id_servicio) ON DELETE RESTRICT ON UPDATE CASCADE,
+    PRIMARY KEY (id_cargo, servicioHotel, reserva)
+);
+
+CREATE TABLE IF NOT EXISTS ALOJAR (
+    reserva INTEGER REFERENCES RESERVA(id_reserva) ON DELETE CASCADE ON UPDATE CASCADE,
+    cliente VARCHAR(20) REFERENCES CLIENTE(dni) ON DELETE CASCADE ON UPDATE CASCADE,
+    PRIMARY KEY (reserva, cliente)
+);
+
+CREATE TABLE IF NOT EXISTS ORGANIZAR_ACTIVIDAD (
+    titulo VARCHAR(100),
+    instalacion INTEGER REFERENCES INSTALACION(id_instalacion) ON DELETE CASCADE ON UPDATE CASCADE,
+    animador VARCHAR(20) REFERENCES ANIMADOR(dni) ON DELETE CASCADE ON UPDATE CASCADE,
+    fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    descripcion TEXT,
+    PRIMARY KEY (titulo, instalacion, animador)
+);
+
+CREATE TABLE IF NOT EXISTS OFERTAR (
+    fecha_hora TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    cliente VARCHAR(20) REFERENCES CLIENTE(dni) ON DELETE CASCADE ON UPDATE CASCADE,
+    recepcionista VARCHAR(20) REFERENCES RECEPCIONISTA(dni) ON DELETE CASCADE ON UPDATE CASCADE,
+    oferta INTEGER REFERENCES OFERTA(idOferta) ON DELETE RESTRICT ON UPDATE CASCADE,
+    respuesta TEXT,
+    medio_oferta VARCHAR(50),
+    PRIMARY KEY (fecha_hora, oferta, cliente, recepcionista)
+);
+
+CREATE TABLE IF NOT EXISTS LIMPIAR_INSTALACION (
+    fecha_hora TIMESTAMP,
+    instalacion INTEGER REFERENCES INSTALACION(id_instalacion) ON DELETE CASCADE ON UPDATE CASCADE,
+    limpiador VARCHAR(20) REFERENCES LIMPIADOR(dni) ON DELETE CASCADE ON UPDATE CASCADE,
+    PRIMARY KEY (fecha_hora, instalacion, limpiador)
+);
+
+CREATE TABLE IF NOT EXISTS LIMPIAR_HABITACION (
+    fecha_hora TIMESTAMP,
+    habitacion INTEGER REFERENCES HABITACION(num_puerta) ON DELETE CASCADE ON UPDATE CASCADE,
+    limpiador VARCHAR(20) REFERENCES LIMPIADOR(dni) ON DELETE CASCADE ON UPDATE CASCADE,
+    PRIMARY KEY (fecha_hora, habitacion, limpiador)
+);

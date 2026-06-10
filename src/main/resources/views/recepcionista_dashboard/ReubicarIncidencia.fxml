@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="650.0" prefWidth="1050.0"
+            styleClass="root-pane"
+            stylesheets="@../../styles/styles.css"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="app.hotel.gestion.controller.ReubicarIncidenciaController">
+
+    <children>
+        <VBox spacing="12.0"
+              AnchorPane.topAnchor="0.0" AnchorPane.rightAnchor="0.0"
+              AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0">
+            <children>
+                <Label styleClass="window-title" text="GESTIONAR INCIDENCIA" />
+
+                <Label fx:id="lblInfo" styleClass="info-text" wrapText="true" />
+
+                <TableView fx:id="tablaHabitaciones" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colPuerta" prefWidth="90.0" text="PUERTA" />
+                        <TableColumn fx:id="colCapacidad" prefWidth="120.0" text="CAPACIDAD" />
+                        <TableColumn fx:id="colGama" prefWidth="140.0" text="GAMA" />
+                        <TableColumn fx:id="colPrecio" prefWidth="120.0" text="PRECIO" />
+                        <TableColumn fx:id="colM2" prefWidth="90.0" text="M2" />
+                        <TableColumn fx:id="colBalcon" prefWidth="110.0" text="BALCÓN" />
+                    </columns>
+                </TableView>
+
+                <Label styleClass="hint-text" text="* las habitaciones son seleccionables *" />
+
+                <VBox spacing="8.0" styleClass="filters-box">
+                    <children>
+                        <Label styleClass="filters-title" text="FILTROS:" />
+                        <GridPane hgap="12.0" vgap="10.0">
+                            <children>
+                                <Label styleClass="filter-label" text="GAMA" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <ComboBox fx:id="cbGama" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                <Label styleClass="filter-label" text="CAPACIDAD" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                <ComboBox fx:id="cbCapacidad" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                                <Label styleClass="filter-label" text="PRECIO" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <ComboBox fx:id="cbPrecio" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                <Label styleClass="filter-label" text="BALCÓN" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                                <ComboBox fx:id="cbBalcon" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                            </children>
+                        </GridPane>
+                    </children>
+                    <padding>
+                        <Insets top="6.0" right="8.0" bottom="6.0" left="8.0" />
+                    </padding>
+                </VBox>
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnAtras" mnemonicParsing="false" onAction="#handleAtras" styleClass="back-button" text="ATRÁS" />
+                        <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#handleEliminar" styleClass="delete-button" text="ELIMINAR INCIDENCIA" />
+                        <Button fx:id="btnReubicar" mnemonicParsing="false" onAction="#handleReubicar" styleClass="manage-button" text="REUBICAR" />
+                    </children>
+                </HBox>
+            </children>
+            <padding>
+                <Insets top="20.0" right="20.0" bottom="20.0" left="20.0" />
+            </padding>
+        </VBox>
+    </children>
+</AnchorPane>

@@ -1,0 +1,457 @@
+.root-pane {
+    -fx-background-color: #f0f0f0;
+}
+/* Color de fondo principal */
+.root {
+    -fx-background-color: #F4F6F8;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Barra superior */
+.header-bar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D1D5DB;
+    -fx-border-width: 0 0 1 0;
+}
+
+.header-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #374151;
+}
+
+/* Paneles principales (Recuadros de las secciones) */
+.panel-seccion {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #6B7280;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 20px;
+}
+
+/* Títulos de los recuadros ("ACCIONES" y "ACCIONES JEFE") */
+.titulo-seccion {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
+    -fx-border-color: transparent transparent #E5E7EB transparent;
+    -fx-border-width: 1px;
+    -fx-padding: 0 0 10px 0; /* Margen inferior para separar de la línea */
+}
+
+/* Estilo base para todos los botones del dashboard */
+.boton-accion {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #9CA3AF;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-text-fill: #374151;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 15px;
+    -fx-cursor: hand;
+}
+
+/* Efecto al pasar el ratón por encima (Hover) */
+.boton-accion:hover {
+    -fx-background-color: #F3F4F6;
+    -fx-border-color: #6B7280;
+}
+
+/* Efecto al hacer clic */
+.boton-accion:pressed {
+    -fx-background-color: #E5E7EB;
+}
+
+/* Estilo adicional opcional para destacar los botones de Jefe */
+.boton-jefe {
+    -fx-border-color: #3B82F6;
+}
+
+.boton-fichar-salida {
+    -fx-background-color: #DC2626;
+    -fx-border-color: #B91C1C;
+    -fx-text-fill: #FFFFFF;
+}
+
+.boton-fichar-salida:hover {
+    -fx-background-color: #B91C1C;
+    -fx-border-color: #991B1B;
+}
+
+.boton-fichar-salida:pressed {
+    -fx-background-color: #991B1B;
+}
+
+.window-title {
+    -fx-font-family: "Comic Sans MS", cursive;
+    -fx-text-fill: #333333;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-max-width: Infinity;
+}
+
+.form-label {
+    -fx-font-family: "Comic Sans MS", cursive;
+    -fx-text-fill: #333333;
+    -fx-font-size: 16px;
+}
+
+.form-input {
+    -fx-background-radius: 10px;
+    -fx-border-color: black;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1;
+    -fx-background-color: white;
+    -fx-font-family: "Comic Sans MS", cursive;
+    -fx-font-size: 14px;
+    -fx-padding: 8px;
+    -fx-max-width: 300px;
+}
+
+.form-input:focused {
+    -fx-border-color: #4a90e2;
+    -fx-border-width: 2;
+}
+
+.form-textarea {
+    -fx-background-radius: 10px;
+    -fx-border-color: black;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1;
+    -fx-background-color: white;
+    -fx-font-family: "Comic Sans MS", cursive;
+    -fx-font-size: 14px;
+    -fx-padding: 8px 10px;
+    -fx-text-fill: #333333;
+}
+
+.form-textarea:focused {
+    -fx-border-color: #4a90e2;
+    -fx-border-width: 2;
+}
+
+.form-textarea .content {
+    -fx-background-color: white;
+}
+
+.form-radio {
+    -fx-font-family: "Comic Sans MS", cursive;
+    -fx-font-size: 16px;
+    -fx-padding: 0 0 0 10px;
+}
+
+.form-radio .radio {
+    -fx-border-color: black;
+    -fx-border-radius: 50%;
+    -fx-background-color: white;
+}
+
+.form-radio:selected .radio {
+    -fx-background-color: #4a90e2;
+}
+
+.combo-box {
+    -fx-background-radius: 10px;
+    -fx-border-color: black;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1;
+    -fx-background-color: white;
+    -fx-font-family: "Comic Sans MS", cursive;
+    -fx-font-size: 14px;
+    -fx-padding: 2px 8px;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: black;
+}
+
+.table-view {
+    -fx-font-family: "Comic Sans MS", cursive;
+    -fx-font-size: 14px;
+    -fx-background-color: white;
+    -fx-border-color: black;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+.table-view .column-header, .table-view .column-header-background > .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: black;
+    -fx-border-width: 0 0 1 0;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+.table-view .column-header-label {
+    -fx-font-family: "Comic Sans MS", cursive;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+.table-cell {
+    -fx-border-color: transparent;
+    -fx-padding: 8px;
+    -fx-text-fill: black;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #e0f0ff;
+}
+
+/* Botón de acción base (formularios y tablas) */
+.action-button, .register-button, .send-button {
+    -fx-background-color: white;
+    -fx-border-color: black;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-border-width: 2;
+    -fx-font-family: "Comic Sans MS", cursive;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-text-fill: black;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 2);
+    -fx-min-width: 150px;
+    -fx-min-height: 45px;
+}
+
+.action-button:hover, .register-button:hover, .send-button:hover {
+    -fx-background-color: #e0e0e0;
+}
+
+.action-button:pressed, .register-button:pressed, .send-button:pressed {
+    -fx-background-color: #c0c0c0;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 2, 0, 0, 1);
+}
+
+/* Botón "Volver" (rojo) */
+.volver-button, .back-button {
+    -fx-background-color: white;
+    -fx-border-color: #ff5f57;
+    -fx-text-fill: #ff5f57;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-border-width: 2;
+    -fx-font-family: "Comic Sans MS", cursive;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 2);
+    -fx-min-width: 150px;
+    -fx-min-height: 45px;
+}
+
+.volver-button:hover, .back-button:hover {
+    -fx-background-color: #e0e0e0;
+}
+
+.volver-button:pressed, .back-button:pressed {
+    -fx-background-color: #c0c0c0;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 2, 0, 0, 1);
+}
+
+/* Botón "Eliminar" (rojo) */
+.delete-button {
+    -fx-background-color: white;
+    -fx-border-color: #d32f2f;
+    -fx-text-fill: #d32f2f;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-border-width: 2;
+    -fx-font-family: "Comic Sans MS", cursive;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 2);
+    -fx-min-width: 150px;
+    -fx-min-height: 45px;
+}
+
+.delete-button:hover {
+    -fx-background-color: #e0e0e0;
+}
+
+.delete-button:pressed {
+    -fx-background-color: #c0c0c0;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 2, 0, 0, 1);
+}
+
+/* Botón "Gestionar" (verde) */
+.manage-button {
+    -fx-background-color: white;
+    -fx-border-color: #34c759;
+    -fx-text-fill: #34c759;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-border-width: 2;
+    -fx-font-family: "Comic Sans MS", cursive;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 2);
+    -fx-min-width: 150px;
+    -fx-min-height: 45px;
+}
+
+.manage-button:hover {
+    -fx-background-color: #e0e0e0;
+}
+
+.manage-button:pressed {
+    -fx-background-color: #c0c0c0;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 2, 0, 0, 1);
+}
+
+/* Botón secundario (para vistas tipo modal/dialog) */
+.secondary-button {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #9CA3AF;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-text-fill: #374151;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 15px;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #F3F4F6;
+    -fx-border-color: #6B7280;
+}
+
+.secondary-button:pressed {
+    -fx-background-color: #E5E7EB;
+}
+
+.message-box {
+    -fx-padding: 10;
+    -fx-font-weight: bold;
+    -fx-text-fill: red;
+    -fx-font-style: italic;
+    /* Asegura que el texto largo no rompa el diseño */
+    -fx-max-width: 300px;
+}
+
+.btn-login {
+    -fx-background-color: white;
+    -fx-border-color: black;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-font-family: "Comic Sans MS";
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    /* Evita que el botón se haga diminuto */
+    -fx-min-width: 130px;
+    -fx-min-height: 70px;
+}
+
+.btn-cancel {
+    -fx-background-color: white;
+    -fx-border-color: black;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-font-family: "Comic Sans MS";
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    /* Evita que el botón se haga diminuto */
+    -fx-min-width: 130px;
+    -fx-min-height: 70px;
+}
+
+.btn-login:hover {
+    -fx-cursor: hand;
+    -fx-background-color: grey;
+}
+
+.btn-cancel:hover {
+    -fx-cursor: hand;
+    -fx-background-color: grey;
+}
+
+.filters-box {
+    -fx-background-color: rgba(255,255,255,0.75);
+    -fx-border-color: black;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-border-width: 1;
+}
+
+.filters-title {
+    -fx-font-family: "Comic Sans MS", cursive;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.filter-label {
+    -fx-font-family: "Comic Sans MS", cursive;
+    -fx-font-size: 13px;
+}
+
+.hint-text {
+    -fx-font-family: "Comic Sans MS", cursive;
+    -fx-font-size: 13px;
+    -fx-text-fill: #333333;
+    -fx-font-style: italic;
+}
+
+.info-text {
+    -fx-font-family: "Comic Sans MS", cursive;
+    -fx-font-size: 13px;
+    -fx-text-fill: #333333;
+}
+
+.form-value {
+    -fx-font-family: "Comic Sans MS", cursive;
+    -fx-font-size: 16px;
+    -fx-text-fill: #555555;
+    -fx-border-color: transparent transparent #333333 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 0 5 0;
+}
+
+.scroll-pane-custom {
+    -fx-background-color: transparent;
+    -fx-border-color: #333333;
+    -fx-border-radius: 10px;
+    -fx-border-width: 2px;
+}
+
+.scroll-pane-custom > .viewport {
+    -fx-background-color: #e8e8e8;
+    -fx-background-radius: 8px;
+}
+
+.zonas-container {
+    -fx-background-color: #e8e8e8;
+}
+
+.zona-checkbox {
+    -fx-font-family: "Comic Sans MS", cursive;
+    -fx-font-size: 14px;
+    -fx-text-fill: #333333;
+    -fx-background-color: transparent;
+    -fx-border-color: #333333;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1.5px;
+    -fx-padding: 10px 20px;
+    -fx-cursor: hand;
+    -fx-alignment: center-left;
+    -fx-min-width: 180px;
+}
+
+.zona-checkbox:hover {
+    -fx-background-color: #cccccc;
+}
+
+.zona-checkbox:selected {
+    -fx-background-color: #d0e0d0;
+    -fx-border-width: 2px;
+    -fx-font-weight: bold;
+}

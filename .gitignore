@@ -1,0 +1,28 @@
+# --- Directorios de compilación y salida ---
+/build/
+/out/
+/dist/
+/bin/
+
+# --- Gradle ---
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+.gradletasknamecache
+
+# --- IntelliJ IDEA ---
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# --- NetBeans (por los archivos que tenías antes) ---
+/nbproject/private/
+/nbproject/genfiles.properties
+/nbproject/build-impl.xml
+
+# --- Archivos de sistema y logs ---
+*.log
+.DS_Store
+Thumbs.db
+*.lock
